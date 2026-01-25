@@ -53,5 +53,14 @@ la modification manuelle du fichier `transactions.json` est détectée.
 
 Toute tentative de falsification entraîne un échec de la vérification
 d’intégrité via l’action API A5.
+## Exercice 8 — Attaque par suppression (double dépense)
+
+Même avec l’utilisation d’un hash par transaction, le système reste
+vulnérable à la suppression directe d’une transaction dans le fichier
+de données.
+
+La vérification d’intégrité ne détecte pas cette suppression, ce qui
+peut entraîner une double dépense. Cette attaque montre la limite du
+hachage simple et motive l’utilisation d’un chaînage des transactions.
 
 
