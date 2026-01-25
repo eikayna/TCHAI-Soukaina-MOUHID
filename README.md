@@ -62,5 +62,12 @@ de données.
 La vérification d’intégrité ne détecte pas cette suppression, ce qui
 peut entraîner une double dépense. Cette attaque montre la limite du
 hachage simple et motive l’utilisation d’un chaînage des transactions.
+## Exercice 9 — Chaînage des transactions
+
+Le hash de chaque transaction dépend désormais du hash de la transaction
+précédente. Toute modification ou suppression dans l’historique casse
+la chaîne et est détectée lors de la vérification d’intégrité.
+
+Ce mécanisme est similaire à celui utilisé dans une blockchain.
 
 
