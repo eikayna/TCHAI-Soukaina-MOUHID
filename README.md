@@ -69,5 +69,13 @@ précédente. Toute modification ou suppression dans l’historique casse
 la chaîne et est détectée lors de la vérification d’intégrité.
 
 Ce mécanisme est similaire à celui utilisé dans une blockchain.
+## Exercice 10 — Vérification des attaques
+
+Lorsque des transactions chaînées existent dans le système,
+toutes les attaques précédentes échouent.
+
+La modification, la suppression ou l’ajout d’une transaction
+cassent la chaîne des hashs et sont détectées par la vérification
+d’intégrité.
 
 
