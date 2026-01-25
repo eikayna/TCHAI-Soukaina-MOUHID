@@ -7,6 +7,9 @@ app = Flask(__name__)
 DATA_FILE = "transactions.json"
 
 
+# -----------------------------
+# Utilitaires
+# -----------------------------
 def load_transactions():
     with open(DATA_FILE, "r") as f:
         return json.load(f)
@@ -22,7 +25,9 @@ def compute_hash(P1, P2, t, a):
     return hashlib.sha256(data.encode()).hexdigest()
 
 
+# -----------------------------
 # A1 — Enregistrer une transaction
+# -----------------------------
 @app.route("/transaction", methods=["POST"])
 def add_transaction():
     data = request.json
@@ -44,13 +49,17 @@ def add_transaction():
     return jsonify({"message": "Transaction enregistrée"}), 201
 
 
+# -----------------------------
 # A2 — Toutes les transactions
+# -----------------------------
 @app.route("/transactions", methods=["GET"])
 def get_transactions():
     return jsonify(load_transactions())
 
 
+# -----------------------------
 # A3 — Transactions d’une personne
+# -----------------------------
 @app.route("/transactions/<name>", methods=["GET"])
 def get_transactions_by_person(name):
     transactions = load_transactions()
@@ -60,7 +69,9 @@ def get_transactions_by_person(name):
     return jsonify(result)
 
 
+# -----------------------------
 # A4 — Solde d’une personne
+# -----------------------------
 @app.route("/balance/<name>", methods=["GET"])
 def get_balance(name):
     transactions = load_transactions()
@@ -75,5 +86,39 @@ def get_balance(name):
     return jsonify({"person": name, "balance": balance})
 
 
+# -----------------------------
+# A5 — Vérifier l’intégrité
+# -----------------------------
+@app.route("/verify", methods=["GET"])
+def verify_integrity():
+    transactions = load_transactions()
+    invalid = []
+
+    for index, t in enumerate(transactions):
+        recalculated_hash = compute_hash(
+            t["P1"],
+            t["P2"],
+            t["t"],
+            t["a"]
+        )
+
+        if recalculated_hash != t["h"]:
+            invalid.append(index)
+
+    if invalid:
+        return jsonify({
+            "integrity": False,
+            "invalid_transactions": invalid
+        })
+    else:
+        return jsonify({
+            "integrity": True,
+            "message": "Toutes les transactions sont intègres"
+        })
+
+
+# -----------------------------
+# Lancement du serveur
+# -----------------------------
 if __name__ == "__main__":
     app.run(debug=True)
