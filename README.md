@@ -24,3 +24,27 @@ Projet réalisé dans le cadre du TP de cryptographie à Polytech Dijon.
 
 
 
+\## Exercice 4 — Attaque par modification des données
+
+
+
+Dans cette version du système (Tchaî v1), les transactions sont stockées
+
+dans un fichier JSON sans mécanisme de protection.
+
+
+
+Il est possible de modifier directement le fichier `transactions.json`
+
+et de changer le montant d’une transaction.
+
+
+
+Après modification du champ `a`, le système accepte les données falsifiées
+
+et calcule les soldes sans détecter l’attaque, ce qui montre l’absence
+
+de mécanisme d’intégrité.
+
+
+
