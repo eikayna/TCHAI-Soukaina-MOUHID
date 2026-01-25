@@ -82,5 +82,16 @@ d’intégrité.
 L’ajout manuel d’une transaction dans le fichier de données permet de simuler
 une création frauduleuse de fonds. Cette attaque est détectée par la vérification
 d’intégrité grâce au chaînage des transactions.
+## Exercice 12 — Bitcoin et cryptographie
+
+Le papier de Satoshi Nakamoto présente un système de monnaie électronique
+pair-à-pair permettant d’éliminer le problème de la double dépense sans
+recourir à une autorité centrale.
+
+Le système repose sur l’utilisation de fonctions de hachage cryptographiques,
+d’un chaînage des transactions et d’un mécanisme de validation distribué.
+Ces principes ont été progressivement introduits dans le projet Tchaî,
+notamment à travers l’ajout du hash, de la vérification d’intégrité et du
+chaînage des transactions.
 
 
