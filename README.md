@@ -77,5 +77,10 @@ toutes les attaques précédentes échouent.
 La modification, la suppression ou l’ajout d’une transaction
 cassent la chaîne des hashs et sont détectées par la vérification
 d’intégrité.
+## Exercice 11 — Attaque par ajout frauduleux
+
+L’ajout manuel d’une transaction dans le fichier de données permet de simuler
+une création frauduleuse de fonds. Cette attaque est détectée par la vérification
+d’intégrité grâce au chaînage des transactions.
 
 
