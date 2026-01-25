@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify
 import json
 from datetime import datetime
+import hashlib
 
 app = Flask(__name__)
 DATA_FILE = "transactions.json"
@@ -16,15 +17,24 @@ def save_transactions(transactions):
         json.dump(transactions, f, indent=4)
 
 
+def compute_hash(P1, P2, t, a):
+    data = f"{P1}{P2}{t}{a}"
+    return hashlib.sha256(data.encode()).hexdigest()
+
+
 # A1 — Enregistrer une transaction
 @app.route("/transaction", methods=["POST"])
 def add_transaction():
     data = request.json
+    t = datetime.now().isoformat()
+    h = compute_hash(data["P1"], data["P2"], t, data["a"])
+
     transaction = {
         "P1": data["P1"],
         "P2": data["P2"],
-        "t": datetime.now().isoformat(),
-        "a": data["a"]
+        "t": t,
+        "a": data["a"],
+        "h": h
     }
 
     transactions = load_transactions()
