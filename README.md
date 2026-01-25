@@ -46,5 +46,12 @@ et calcule les soldes sans détecter l’attaque, ce qui montre l’absence
 
 de mécanisme d’intégrité.
 
+## Exercice 7 — Vérification de l’attaque
+
+Après l’ajout du mécanisme de hachage et de la vérification d’intégrité,
+la modification manuelle du fichier `transactions.json` est détectée.
+
+Toute tentative de falsification entraîne un échec de la vérification
+d’intégrité via l’action API A5.
 
 
